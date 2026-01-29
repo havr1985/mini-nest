@@ -5,3 +5,5 @@ export { Factory } from './http';
 export * from './pipes';
 export * from './exceptions';
 export * from './providers';
+export * from './filters'
+export * from './interceptors'

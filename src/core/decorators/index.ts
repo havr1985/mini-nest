@@ -7,3 +7,6 @@ export { UsePipes } from './use-pipes';
 export { Module, MODULE_METADATA_KEY } from './module'
 export { UseGuards, GUARDS_METADATA_KEY } from './use-guards'
 export { SetMetadata } from './set-metadata'
+export { UseInterceptors } from './use-interceptors'
+export { UseFilters, FILTERS_METADATA_KEY } from './use-filters'
+export { Catch, CATCH_METADATA_KEY } from './catch'

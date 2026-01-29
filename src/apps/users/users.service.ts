@@ -1,4 +1,4 @@
-import {Injectable} from "../../core";
+import {HttpException, Injectable} from "../../core";
 
 
 @Injectable()
@@ -13,7 +13,11 @@ export class UsersService {
     }
 
     findOne(id: number) {
-        return this.users.find(user => user.id === id);
+        const user = this.users.find(user => user.id === id);
+        if (!user) {
+            throw new HttpException(404, 'User not found');
+        }
+        return user;
     }
 
     create(name: string) {

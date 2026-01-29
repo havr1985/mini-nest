@@ -38,3 +38,15 @@ export interface IExecutionContext {
         getResponse(): any;
     }
 }
+
+export interface CallHandler {
+    handle(): Promise<any>
+}
+
+export interface NestInterceptor {
+    intercept(context: ExecutionContext, next: CallHandler): Promise<any>;
+}
+
+export interface ExceptionFilter<T = any> {
+    catch(exception: T, host: ExecutionContext): any | Promise<any>;
+}

@@ -3,11 +3,9 @@ import 'reflect-metadata';
 export const GUARDS_METADATA_KEY = Symbol('guards');
 
 export function UseGuards(...guards: any[]): ClassDecorator & MethodDecorator {
-    return (target: any, methodName?: string | symbol) => {
-        if (methodName) {
-            Reflect.defineMetadata(GUARDS_METADATA_KEY, guards, target[methodName]);
-        } else {
-            Reflect.defineMetadata(GUARDS_METADATA_KEY, guards, target);
-        }
+    return (target: any, propertyKey?: string | symbol, descriptor?: PropertyDescriptor) => {
+        const metaTarget = descriptor?.value ?? target;
+        const existing = Reflect.getMetadata(GUARDS_METADATA_KEY, metaTarget) || [];
+        Reflect.defineMetadata(GUARDS_METADATA_KEY, [...existing, ...guards], metaTarget);
     }
 }

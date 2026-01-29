@@ -17,6 +17,8 @@ export function Factory(modules: Type[]) {
 
     const globalPipes: Type[] = [];
     const globalGuards: Type[] = [];
+    const globalInterceptors: Type[] = [];
+    const globalFilters: Type[] = [];
 
     const collectModules = (modules: Type[]): Type[] => {
         const allModules: Type[] = [];
@@ -58,7 +60,7 @@ export function Factory(modules: Type[]) {
                     (router as any)[route.method](
                         path,
                         asyncHandler(GuardsMiddleware(Controller, handler, globalGuards, container)),
-                        asyncHandler(HandlerMiddleware(instance, handler, globalPipes, container))
+                        asyncHandler(HandlerMiddleware(instance, handler, globalPipes, globalInterceptors, globalFilters, container))
                     );
                 });
             }
@@ -78,6 +80,12 @@ export function Factory(modules: Type[]) {
         },
         useGlobalGuards: (...guards: Type[]) => {
             globalGuards.push(...guards);
+        },
+        useGlobalInterceptors: (...interceptors: Type[]) => {
+            globalInterceptors.push(...interceptors);
+        },
+        useGlobalFilters: (...filters: Type[]) => {
+            globalFilters.push(...filters);
         }
 
     };

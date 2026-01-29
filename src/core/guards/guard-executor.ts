@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import {ExecutionContext} from "../http";
 import {CanActive, Type} from "../interfaces";
 import {Container} from "../container";
-import {GUARDS_METADATA_KEY} from "../decorators";
+import {GUARDS_METADATA_KEY, INJECTABLE_METADATA_KEY} from "../decorators";
 
 export class GuardExecutor {
     async execute(context: ExecutionContext,
@@ -15,9 +15,7 @@ export class GuardExecutor {
         const allGuards = [...globalGuards, ...controllerGuards, ...methodGuards];
 
         for (const guard of allGuards) {
-            const guardInstance: CanActive = this.isClass(guard)
-                ? container?.resolve(guard) ?? new guard()
-                : guard;
+            const guardInstance: CanActive = this.getGuardInstance(guard, container)
             const result = await guardInstance.canActive(context);
             if (!result) {
                 return false;
@@ -26,6 +24,16 @@ export class GuardExecutor {
         return true
 
     }
+
+    private getGuardInstance(guard: any, container?: Container): CanActive {
+        if (!this.isClass(guard)) return guard;
+
+        const isInjectable = !!Reflect.getMetadata(INJECTABLE_METADATA_KEY, guard);
+        if (container && isInjectable) return container.resolve(guard);
+
+        return new guard();
+    }
+
     private isClass(obj: any): boolean {
         return typeof obj === 'function' && /^class\s/.test(obj.toString());
     }
