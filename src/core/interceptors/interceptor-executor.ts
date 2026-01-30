@@ -3,7 +3,7 @@ import {ExecutionContext} from "../http";
 import {CallHandler, NestInterceptor, Type} from "../interfaces";
 import {Container} from "../container";
 import {INTERCEPTORS_METADATA_KEY} from "../decorators/use-interceptors";
-import {INJECTABLE_METADATA_KEY} from "../decorators";
+import {collectMetadata, resolveInstance} from "../utils";
 
 export class InterceptorExecutor {
     async execute(context: ExecutionContext,
@@ -13,9 +13,7 @@ export class InterceptorExecutor {
                   globalInterceptors: Type[] = [],
                   container?: Container
     ): Promise<any> {
-        const controllerInterceptors = Reflect.getMetadata(INTERCEPTORS_METADATA_KEY, ControllerClass) || [];
-        const methodInterceptors = Reflect.getMetadata(INTERCEPTORS_METADATA_KEY, handler) || [];
-        const allInterceptors = [...globalInterceptors, ...controllerInterceptors, ...methodInterceptors];
+        const allInterceptors = collectMetadata(INTERCEPTORS_METADATA_KEY, ControllerClass, handler, globalInterceptors);
 
         if (allInterceptors.length === 0) {
             return targetHandler();
@@ -27,29 +25,12 @@ export class InterceptorExecutor {
 
         for (let i = allInterceptors.length - 1; i >= 0; i--) {
             const interceptor = allInterceptors[i];
-
-            const interceptorInstance: NestInterceptor = this.getInterceptorInstance(interceptor, container);
-
+            const interceptorInstance = resolveInstance<NestInterceptor>(interceptor, container)
             const currentNext = next;
-
             next = {
                 handle: () => interceptorInstance.intercept(context, currentNext)
             };
         }
-
         return next.handle();
-    }
-
-    private getInterceptorInstance(interceptor: any, container?: Container): NestInterceptor {
-        if (!this.isClass(interceptor)) return interceptor;
-
-        const isInjectable = !!Reflect.getMetadata(INJECTABLE_METADATA_KEY, interceptor);
-        if (container && isInjectable) return container.resolve(interceptor);
-
-        return new interceptor();
-    }
-
-    private isClass(obj: any): boolean {
-        return typeof obj === 'function' && /^class\s/.test(obj.toString());
     }
 }

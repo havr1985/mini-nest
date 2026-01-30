@@ -3,9 +3,9 @@ import { Type, ModuleMetadata } from '../interfaces';
 import { CONTROLLER_METADATA_KEY, ROUTES_METADATA_KEY, MODULE_METADATA_KEY } from '../decorators';
 import { asyncHandler } from './async-handler';
 import {Container} from "../container";
-import {HandlerMiddleware} from "./handle.middleware";
 import {ExceptionMiddleware} from "./exception.middleware";
-import {GuardsMiddleware} from "./guards.middleware";
+import {RequestHandler} from "./pipelines";
+import {log} from "../utils";
 
 
 export function Factory(modules: Type[]) {
@@ -19,6 +19,10 @@ export function Factory(modules: Type[]) {
     const globalGuards: Type[] = [];
     const globalInterceptors: Type[] = [];
     const globalFilters: Type[] = [];
+
+    console.log('');
+    log.info('Starting application...');
+    console.log('');
 
     const collectModules = (modules: Type[]): Type[] => {
         const allModules: Type[] = [];
@@ -40,9 +44,10 @@ export function Factory(modules: Type[]) {
         const allModules = collectModules(modules)
         for (const Module of allModules) {
             const meta: ModuleMetadata = Reflect.getMetadata(MODULE_METADATA_KEY, Module) || {};
+            log.module(Module.name)
 
             for (const Provider of meta.providers || []) {
-                console.log(`[Module] Provider: ${Provider.name}`);
+                log.provider(`${Provider.name}`);
             }
 
             for (const Controller of meta.controllers || []) {
@@ -55,12 +60,23 @@ export function Factory(modules: Type[]) {
                     const handler = (instance as any)[route.handlerName];
                     const path = prefix + route.path;
 
-                    console.log(`[Router] ${route.method.toUpperCase()} ${path} → ${Controller.name}.${route.handlerName}()`);
+                    log.route(
+                        route.method.toUpperCase(),
+                        path,
+                        `${Controller.name}.${route.handlerName}()`
+                    );
 
                     (router as any)[route.method](
                         path,
-                        asyncHandler(GuardsMiddleware(Controller, handler, globalGuards, container)),
-                        asyncHandler(HandlerMiddleware(instance, handler, globalPipes, globalInterceptors, globalFilters, container))
+                        asyncHandler(RequestHandler({
+                            instance,
+                            handler,
+                            globalGuards,
+                            globalPipes,
+                            globalInterceptors,
+                            globalFilters,
+                            container,
+                        }))
                     );
                 });
             }
@@ -70,7 +86,12 @@ export function Factory(modules: Type[]) {
         app.use(router);
         app.use(ExceptionMiddleware())
 
-        app.listen(port, callback);
+        app.listen(port, () => {
+            console.log('');
+            log.info(`Application running on: http://localhost:${port}`);
+            console.log('');
+            if (callback) callback()
+        });
     };
 
     return {

@@ -14,4 +14,4 @@ app.useGlobalFilters(HttpExceptionFilter);
 
 const port = 3010
 
-app.listen(port, () => console.log(`Listening on port ${port}`));
+app.listen(port);

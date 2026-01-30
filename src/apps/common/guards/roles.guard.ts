@@ -1,12 +1,12 @@
-import {CanActive, Injectable, Reflector} from "../../../core";
+import {CanActivate, Injectable, Reflector} from "../../../core";
 import {ExecutionContext} from "../../../core/http";
 import {ROLES_KEY} from "../decorators/roles.decorator";
 
 @Injectable()
-export class RolesGuard implements CanActive {
+export class RolesGuard implements CanActivate {
     constructor(private reflector: Reflector) {}
 
-    canActive(context: ExecutionContext): boolean | Promise<boolean> {
+    canActivate(context: ExecutionContext): boolean | Promise<boolean> {
         const requiredRoles = this.reflector.getAllAndOverride<string[]>(
             ROLES_KEY,
             [context.getHandler(), context.getClass()]

@@ -1,5 +1,3 @@
-import {ExecutionContext} from "../http";
-
 export interface Type<T = any> {
     new (...args: any[]): T;
 }
@@ -24,8 +22,8 @@ export interface ModuleMetadata {
     exports?: Type[];
 }
 
-export interface CanActive {
-    canActive(context: ExecutionContext): boolean | Promise<boolean>;
+export interface CanActivate {
+    canActivate(context: IExecutionContext): boolean | Promise<boolean>;
 }
 
 export interface IExecutionContext {
@@ -44,9 +42,9 @@ export interface CallHandler {
 }
 
 export interface NestInterceptor {
-    intercept(context: ExecutionContext, next: CallHandler): Promise<any>;
+    intercept(context: IExecutionContext, next: CallHandler): Promise<any>;
 }
 
 export interface ExceptionFilter<T = any> {
-    catch(exception: T, host: ExecutionContext): any | Promise<any>;
+    catch(exception: T, host: IExecutionContext): any | Promise<any>;
 }

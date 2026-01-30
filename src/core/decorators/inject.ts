@@ -7,6 +7,5 @@ export function Inject(token: string | symbol): ParameterDecorator {
         existingTokens[parameterIndex] = token;
 
         Reflect.defineMetadata(INJECT_METADATA_KEY, existingTokens, target);
-        console.log(`[@Inject] ${(target as Function).name}[${parameterIndex}] = ${String(token)}`);
     }
 }

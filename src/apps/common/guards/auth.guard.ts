@@ -1,9 +1,9 @@
-import {CanActive, Injectable} from "../../../core";
+import {CanActivate, Injectable} from "../../../core";
 import {ExecutionContext} from "../../../core/http";
 
 @Injectable()
-export class AuthGuard implements CanActive {
-    canActive(context: ExecutionContext): boolean | Promise<boolean> {
+export class AuthGuard implements CanActivate {
+    canActivate(context: ExecutionContext): boolean | Promise<boolean> {
         const req = context.getRequest();
         const token = req.headers['authorization'];
 
