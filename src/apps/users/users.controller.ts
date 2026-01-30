@@ -42,9 +42,8 @@ export class UsersController {
 
     @UseGuards(AuthGuard, RolesGuard)
     @Roles('admin', 'superadmin')
-    @UsePipes(new ZodValidationPipe(updateUserSchema))
     @Put('/:id')
-    update(@Param('id', ParseIntPipe) id: number, @Body() body: { name: string }) {
+    update(@Param('id', ParseIntPipe) id: number, @Body('', new ZodValidationPipe(updateUserSchema)) body: { name: string }) {
         return this.userService.update(id, body.name)
     }
 
