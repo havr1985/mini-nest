@@ -7,7 +7,6 @@ export class AuthGuard implements CanActivate {
         const req = context.getRequest();
         const token = req.headers['authorization'];
 
-        console.log('[AuthGuard] Token:',token);
         return !!token;
     }
 }

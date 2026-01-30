@@ -1,5 +1,10 @@
 import {z} from "zod";
 
-export const userSchema = z.object({
-    name: z.string().min(3, {message: "Name must be at least 3 characters"}),
-})
+export const createUserSchema = z.object({
+    name: z.string().min(2, 'Name must be at least 2 characters'),
+    email: z.string().email('Invalid email format'),
+});
+
+export const updateUserSchema = z.object({
+    name: z.string().min(2, 'Name must be at least 2 characters'),
+});
