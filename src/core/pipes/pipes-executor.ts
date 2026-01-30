@@ -1,7 +1,7 @@
 import {ArgumentMetadata, PipeTransform} from "../interfaces";
 import { Container } from "../container";
-import { PIPES_METADATA_KEY } from "../decorators/use-pipes";
 import {collectMetadata, resolveInstance} from "../utils";
+import {PIPES_METADATA_KEY} from "../decorators";
 
 export class PipeExecutor {
 

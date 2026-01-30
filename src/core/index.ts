@@ -1,7 +1,7 @@
 export * from './decorators';
 export * from './container';
 export * from './interfaces';
-export { Factory } from './http';
+export { Factory, ExecutionContext } from './http';
 export * from './guards';
 export * from './pipes';
 export * from './exceptions';

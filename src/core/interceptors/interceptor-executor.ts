@@ -2,8 +2,8 @@ import 'reflect-metadata';
 import {ExecutionContext} from "../http";
 import {CallHandler, NestInterceptor, Type} from "../interfaces";
 import {Container} from "../container";
-import {INTERCEPTORS_METADATA_KEY} from "../decorators/use-interceptors";
 import {collectMetadata, resolveInstance} from "../utils";
+import {INTERCEPTORS_METADATA_KEY} from "../decorators";
 
 export class InterceptorExecutor {
     async execute(context: ExecutionContext,
