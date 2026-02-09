@@ -17,7 +17,7 @@
 ### Request Pipeline
 
 ```
-Request → Guards → Pipes → Interceptors (before) → Handler → Interceptors (after) → Response
+Request → Pipes → Guards → Interceptors (before) → Handler → Interceptors (after) → Response
                                                       ↓
                                               Exception Filters
 ```
@@ -38,6 +38,10 @@ npm install
 
 # Запустити в dev режимі
 npm run dev
+
+# Або зібрати та запустити
+npm run build
+npm start
 
 ```
 

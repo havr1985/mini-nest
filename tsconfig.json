@@ -14,7 +14,7 @@
     "emitDecoratorMetadata": true
   },
   "include": [
-    "src-old/**/*"
+    "src/**/*"
   ],
   "exclude": ["node_modules", "dist"]
 }

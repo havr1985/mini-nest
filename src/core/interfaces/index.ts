@@ -19,7 +19,6 @@ export interface ModuleMetadata {
     controllers?: Type[];
     providers?: Type[];
     imports?: Type[];
-    exports?: Type[];
 }
 
 export interface CanActivate {

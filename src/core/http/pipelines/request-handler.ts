@@ -32,9 +32,9 @@ export const RequestHandler = (options: RequestHandlerOptions) => {
         const ControllerClass = instance.constructor;
         const context = new ExecutionContext(req, res, ControllerClass, handler);
         try {
-            await executeGuards(context, ControllerClass, handler, globalGuards, container);
-
             const args = await executePipes(req, ControllerClass, handler, globalPipes, container);
+
+            await executeGuards(context, ControllerClass, handler, globalGuards, container);
 
             const result = await executeInterceptors(
                 context,
